@@ -3,7 +3,7 @@ PS4 Syscon Tools By Abkarino & EgyCnq:
 PS4 Syscon Tools is a free solution (software & hardware) that allow you to manipulate original PlayStation 4 Syscon chip (Renesas RL78/G13).
 It consists of 2 projects:
 - PS4 Syscon Tools (PC client to allow you to control your PS4 Syscon Flasher hardware).
-- PS4 Syscon Flasher (Hardware flasher based currently on Teensy++ 2.0 - Teensy 4.0 - Teensy 4.1).
+- PS4 Syscon Flasher (Hardware flasher based currently on Teensy++ 2.0 - Teensy 3.1/3.2 - Teensy 4.0 - Teensy 4.1).
 
 Features:
 =======================================
@@ -35,11 +35,37 @@ Requirements:
 =======================================
 What you will need ?
 
-- Teensy++ 2.0, Teensy 4.0 or Teensy 4.1. 
+- Teensy++ 2.0, Teensy 3.1/3.2, Teensy 4.0 or Teensy 4.1. 
 - (100 to 200)~ ohm resistor. 
 - wires. 
 - LQFP 64 - 100 Socket Adapter (Optional) 
 - Soldering skills (Mandatory).
+
+Teensy 3.1/3.2 Notes:
+=======================================
+The Teensy 3.1/3.2 (MK20DX256, ARM Cortex-M4 @ 72 MHz) is a great choice:
+- Native 3.3 V I/O matches the PS4 Syscon RL78/G13 voltage directly (no level-shifter needed).
+- 64 KB SRAM is more than enough to buffer a full 1 KB flash block.
+- Firmware source code is included so you can compile and flash it yourself:
+    HW/Teensy 3.1-3.2/PS4SysconFlasher_Teensy_3.1_3.2_v2.03/
+        PS4SysconFlasher_Teensy_3.1_3.2_v2.03.ino
+
+Build instructions for Teensy 3.1/3.2 firmware:
+1. Install Arduino IDE (>= 1.8) and Teensyduino (>= 1.57).
+2. Open the .ino file above in Arduino IDE.
+3. Select board: Tools -> Board -> Teensy 3.2 / 3.1
+4. Select USB type: Tools -> USB Type -> Serial
+5. Select CPU speed: Tools -> CPU Speed -> 72 MHz
+6. Click Upload (Sketch -> Upload).
+
+Wiring for Teensy 3.1/3.2:
+  Pin 1 (TX1) --[150 ohm]--+-- Syscon TOOL0
+  Pin 0 (RX1) -------------+
+  Pin 6                  ----- Syscon nRESET
+  GND                    ----- Syscon GND
+  3.3V                   ----- Syscon VCC (standalone only)
+
+See Diagrams/Teensy 3.1-3.2/WIRING.txt for full details.
 
 Connection Digrams:
 =======================================
